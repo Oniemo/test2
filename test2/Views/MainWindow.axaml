@@ -15,6 +15,50 @@
         <vm:MainWindowViewModel/>
     </Design.DataContext>
 
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <DockPanel HorizontalAlignment="Left" VerticalAlignment="Top">
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+        <Button Content="Страница 1" Command="{Binding GoPage1Command}"/>
+        <Button Content="Страница 2" Command="{Binding GoPage2Command}"/>
+        <Button Content="Страница 3" Command="{Binding GoPage3Command}"/>
+        <Button Content="{Binding VerificationOfClear}" Command="{Binding ClearProductsCommand}"/>
+         
+        <Button Content="{Binding TitleNewProduct}" Command="{Binding ShowAddProductDialogCommand}"/>
+        
+        <ContentControl Content="{Binding CurrentPage}"/>
+    </StackPanel>
+    <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch" Margin="10" IsVisible="{Binding Isvisible}">
+    <TextBox Text="{Binding NewProductName}" 
+             Watermark="Название продукта" 
+             Margin="0,5"/>
+    <TextBox Text="{Binding NewProductCategory}" 
+             Watermark="Категория" 
+             Margin="0,5"/>
+    <TextBox Text="{Binding NewProductPrice, StringFormat='{}{0:F2}'}" 
+             Watermark="Цена" 
+             Margin="0,5"/>
+    <CheckBox IsChecked="{Binding NewProductStatus}" 
+              Content="В наличии" 
+              Margin="0,5"/>
+    <TextBox Text="{Binding NewProductAddress}" 
+             Watermark="Адрес" 
+             Margin="0,5"/>
+    <Button Command="{Binding AddProductCommand}" 
+            Content="Добавить продукт" 
+            Margin="0,10"/>
+</StackPanel>
+    <ListBox ItemsSource="{Binding Products}" Width="400" HorizontalAlignment="Left">
+        <ListBox.ItemTemplate>
+            <DataTemplate>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text= "{Binding Name}"  Margin="0 0 10 5"/>
+                    <TextBlock Text="{Binding Category}" Margin="0 0 10 5"/>
+                    <TextBlock Text="{Binding Price}" Margin="0 0 10 5" />
+                    <TextBlock Text="{Binding Addres}" Margin="0 0 10 5"/>
+                    <TextBlock Text="{Binding TitleOfStatus}" Margin="0 0 10 5"/>
+                </StackPanel>
+            </DataTemplate>
+        </ListBox.ItemTemplate>
+    </ListBox>
+</DockPanel>
 
 </Window>
