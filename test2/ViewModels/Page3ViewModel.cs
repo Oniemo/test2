@@ -9,5 +9,6 @@ namespace test2.ViewModels
     {
         [ObservableProperty]
         public string title = "Это 3 сттаница";
+
     }
 }

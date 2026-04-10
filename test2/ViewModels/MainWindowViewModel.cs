@@ -2,6 +2,8 @@
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.Linq;
 using System.Net.NetworkInformation;
 using System.Runtime.Intrinsics.X86;
 using test2.Models;
@@ -17,7 +19,89 @@ namespace test2.ViewModels
         public MainWindowViewModel()
         {
             currentPage = new Page1ViewModel();
+            SelectedCategory = "All";
+            SelectedSort = "Reset";
             LoadProducts();
+            ApplyFilters();
+        }
+
+        [ObservableProperty]
+        private string _selectedCategory;
+
+        [ObservableProperty]
+        private string _selectedSort;
+
+        [ObservableProperty]
+        private string _searchText;
+
+        public List<string> SortOptions { get; } = new()
+        {
+            "Reset",
+            "Name ↑",
+            "Name ↓",
+            "Price ↑",
+            "Price ↓"
+        };
+        public List<string> Categories { get; } = new()
+        {
+            "All",
+            "Electronics",
+            "Furniture"
+        };
+
+        partial void OnSelectedCategoryChanged(string value)
+        {
+            ApplyFilters();
+        }
+
+        partial void OnSelectedSortChanged(string value)
+        {
+            ApplyFilters();
+        }
+
+        partial void OnSearchTextChanged(string value)
+        {
+            ApplyFilters();
+        }
+
+        private void ApplyFilters()
+        {
+            var query = _allproducts.AsEnumerable();
+
+            if (!string.IsNullOrWhiteSpace(SearchText))
+            {
+                query = query.Where(p => p.Name.ToLower().Contains(SearchText.ToLower()));
+            }
+
+            if (SelectedCategory != "All")
+            {
+                query = query.Where(p => p.Category == SelectedCategory);
+            }
+
+            query = SelectedSort switch
+            {
+                "Name ↑" => query.OrderBy(p => p.Name),
+                "Name ↓" => query.OrderByDescending(p => p.Name),
+                "Price ↑" => query.OrderBy(p => p.Price),
+                "Price ↓" => query.OrderByDescending(p => p.Price),
+                _ => query
+            };
+
+            Debug.WriteLine(query.ToString());
+
+            Products.Clear();
+
+            foreach (var item in query)
+            {
+                Products.Add(item);
+            }
+        }
+        [ObservableProperty]
+        private bool sortIsVisible = false;
+        [RelayCommand]
+        private void ShowSort()
+        {
+            SortIsVisible = !(SortIsVisible);
         }
 
         [RelayCommand]
@@ -66,8 +150,8 @@ namespace test2.ViewModels
         [RelayCommand]
         private void ClearProducts()
         {
-            
-             Count += 1;
+
+            Count += 1;
             if (Count == 1)
             {
                 VerificationOfClear = "Вы уверены?";
@@ -80,7 +164,7 @@ namespace test2.ViewModels
                 Count = 0;
             }
 
-            
+
         }
         [ObservableProperty]
         private string newProductName = "";
@@ -120,19 +204,20 @@ namespace test2.ViewModels
         private void ShowAddProductDialog()
         {
             Isvisible = !(Isvisible);
-            if (Isvisible == true ){
+            if (Isvisible == true)
+            {
                 TitleNewProduct = "Закрыть";
             }
             else
             {
                 TitleNewProduct = "Открыть добавление продукта";
             }
-                
+
         }
         [ObservableProperty]
         private string newtitleOfStatus = "";
         [RelayCommand]
-        private void AddProduct()
+        private void AddProduct(Product product)
         {
             if (NewProductStatus == true)
             {
@@ -151,7 +236,7 @@ namespace test2.ViewModels
                 Addres = NewProductAddress,
                 TitleOfStatus = NewtitleOfStatus,
             };
-            
+
 
             Products.Add(newProduct);
             _allproducts.Add(newProduct);

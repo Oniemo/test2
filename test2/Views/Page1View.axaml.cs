@@ -1,10 +1,8 @@
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
 
-namespace test2;
+namespace test2.Views;
 
-public partial class Page1View : Window
+public partial class Page1View : UserControl
 {
     public Page1View()
     {
