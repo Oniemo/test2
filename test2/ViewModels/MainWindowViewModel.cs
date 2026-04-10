@@ -4,10 +4,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
-using System.Net.NetworkInformation;
-using System.Runtime.Intrinsics.X86;
 using test2.Models;
-using Tmds.DBus.Protocol;
 
 namespace test2.ViewModels
 {
@@ -32,7 +29,7 @@ namespace test2.ViewModels
         private string _selectedSort;
 
         [ObservableProperty]
-        private string _searchText;
+        private string _searchText = string.Empty;
 
         public List<string> SortOptions { get; } = new()
         {
@@ -125,7 +122,7 @@ namespace test2.ViewModels
         }
 
 
-        private List<Product> _allproducts;
+        private List<Product> _allproducts = new();
         public ObservableCollection<Product> Products { get; } = new();
         private void LoadProducts()
         {
@@ -217,7 +214,7 @@ namespace test2.ViewModels
         [ObservableProperty]
         private string newtitleOfStatus = "";
         [RelayCommand]
-        private void AddProduct(Product product)
+        private void AddProduct()
         {
             if (NewProductStatus == true)
             {

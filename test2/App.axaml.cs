@@ -25,7 +25,7 @@ namespace test2
                 DisableAvaloniaDataAnnotationValidation();
                 desktop.MainWindow = new MainWindow
                 {
-                    DataContext = new MainWindow(),
+                    DataContext = new MainWindowViewModel(),
                 };
             }
 
